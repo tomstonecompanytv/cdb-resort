@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Henri IV – Château de Busset</title>
 <meta name="claude:search" content="Entwurf einer Homepage mit Online-Shop für eine französische Luxus-Wassermarke: Henri IV, Château de Busset, Auvergne. Royalblau und Gold aus dem Wappen Heinrichs IV., dazu Dunkelgrün für Quelle und Schloss, mit Siegel-Logo, Fotos des Schlosses, fotorealistischen Bildern der klaren Glasflasche mit Goldverschluss in vier Grössen, Édition Royale mit Kronenverschluss, vierteljährlicher Édition Diamant, einer Gründer-Edition mit Namen, Herkunft, Analyse und Warteliste. Alle Preise und Werte sind Platzhalter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,13 +152,20 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links{display:flex;gap:30px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#cfc8b4}
 .links a:hover{color:var(--gold2)}
 .cart{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);border:1px solid #3a4a78;padding:9px 14px;background:none;font-family:inherit;cursor:pointer}
-@media(max-width:760px){.links{display:none}}
+.links{gap:22px;letter-spacing:.2em}
+.lang{display:flex;gap:2px;align-items:center}
+.lang button{background:none;border:0;border-bottom:1px solid transparent;color:#8f9ab5;font-family:inherit;font-size:11px;letter-spacing:.2em;padding:8px 7px;cursor:pointer}
+.lang button:hover{color:var(--gold2)}
+.lang button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+@media(max-width:1060px){.links{display:none}}
+@media(max-width:560px){nav .wrap{flex-wrap:wrap;height:auto;min-height:68px;padding-top:8px;padding-bottom:6px}.lang{order:3;width:100%;justify-content:center}}
 </style>
 <div class="top">Entwurf · Vorschau der Marke · Erste Abfüllung in Vorbereitung</div>
 <nav><div class="wrap">
   <a href="#haut" class="brand"><svg><use href="#lis"/></svg><b>HENRI <i>IV</i></b></a>
   <div class="links"><a href="#fondateur">Christian</a><a href="#source">Die Quelle</a><a href="#chateau">Das Schloss</a><a href="#collection">Kollektion</a><a href="#royale">Éditions</a><a href="#maison">La Maison</a></div>
-  <button class="cart" id="cartBtn">Auswahl · <span id="count">0</span></button>
+  <div class="lang" id="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="it">IT</button></div>
+  <button class="cart" id="cartBtn"><span id="cartLbl">Auswahl</span> · <span id="count">0</span></button>
 </div></nav>
 
 <style>
@@ -610,11 +617,156 @@ footer small{display:block;margin-top:22px;font-size:10.5px;letter-spacing:.08em
 
 <script>
 (function(){
+  var L=['fr','en','it'];
+  var D={
+"Entwurf · Vorschau der Marke · Erste Abfüllung in Vorbereitung":["Avant-projet · Aperçu de la marque · Première mise en bouteille en préparation","Draft · Brand preview · First bottling in preparation","Bozza · Anteprima del marchio · Primo imbottigliamento in preparazione"],
+"Die Quelle":["La Source","The Source","La Sorgente"],
+"Das Schloss":["Le Château","The Château","Il Castello"],
+"Kollektion":["Collection","Collection","Collezione"],
+"Das Wasser im Herzen der Geschichte.":["","Water at the heart of history.","L’acqua nel cuore della storia."],
+"Kollektion entdecken":["Découvrir la collection","Discover the collection","Scopri la collezione"],
+"Am Ursprung abgefüllt":["Embouteillée à la source","Bottled at the source","Imbottigliata alla sorgente"],
+"Nur in Glas":["Uniquement en verre","Glass only","Solo in vetro"],
+"Limitierte Mengen":["Quantités limitées","Limited quantities","Quantità limitate"],
+"Jede Flasche nummeriert":["Chaque bouteille numérotée","Every bottle numbered","Ogni bottiglia numerata"],
+"Édition du Fondateur · Die Gründer-Edition":["Édition du Fondateur","Édition du Fondateur · The Founder’s Edition","Édition du Fondateur · L’edizione del Fondatore"],
+"Die erste Flasche trägt einen Namen.":["La première bouteille porte un nom.","The first bottle bears a name.","La prima bottiglia porta un nome."],
+"Bevor eine Quelle fliesst, braucht es jemanden, der an sie glaubt. Ihm gehört die Nummer 001, in Gold graviert, für immer die erste.":["Avant qu’une source ne coule, il faut quelqu’un qui croie en elle. À lui revient le numéro 001, gravé à l’or, à jamais le premier.","Before a spring can flow, someone has to believe in it. Number 001 is his, engraved in gold, forever the first.","Prima che una sorgente scorra, serve qualcuno che creda in lei. A lui appartiene il numero 001, inciso in oro, per sempre il primo."],
+"100 Flaschen, einmalig, jede nummeriert":["100 bouteilles, une seule fois, toutes numérotées","100 bottles, once only, each one numbered","100 bottiglie, una sola volta, ognuna numerata"],
+"Name in Gold auf schwarzem Lack, Kronenverschluss und Bodenring in Gold":["Nom en lettres d’or sur laque noire, bouchon couronne et anneau de base dorés","Name in gold on black lacquer, crown stopper and base ring in gold","Nome in oro su lacca nera, tappo a corona e anello di base in oro"],
+"N° 001 bleibt im Besitz des Gründers":["Le N° 001 reste la propriété du fondateur","N° 001 remains with the founder","Il N° 001 resta di proprietà del fondatore"],
+"Nicht im Verkauf":["Hors commerce","Not for sale","Non in vendita"],
+"Gestaltung und Auflage: Entwurf":["Design et tirage\u00a0: avant-projet","Design and edition size: draft","Design e tiratura: bozza"],
+"Eine Quelle. Ein Schloss.<br><em>Eine einzige Herkunft.</em>":["Une source. Un château.<br><em>Une seule origine.</em>","One source. One château.<br><em>One single origin.</em>","Una sorgente. Un castello.<br><em>Un’unica origine.</em>"],
+"Im Herzen der Auvergne, in der Wasser- und Thermalregion von Vichy, liegt das Château de Busset. Aus seinem eigenen Brunnen steigt das Wasser, das wir dort abfüllen, wo es entspringt, und nirgendwo sonst.":["Au cœur de l’Auvergne, dans le pays des eaux et des thermes de Vichy, se dresse le Château de Busset. De son propre puits jaillit l’eau que nous mettons en bouteille là où elle naît, et nulle part ailleurs.","In the heart of the Auvergne, in the water and spa country around Vichy, stands the Château de Busset. From its own well rises the water we bottle where it springs, and nowhere else.","Nel cuore dell’Alvernia, nella terra delle acque e delle terme di Vichy, sorge il Château de Busset. Dal suo pozzo sale l’acqua che imbottigliamo là dove nasce, e in nessun altro luogo."],
+"Seit dem ausgehenden 13. Jahrhundert wacht das Château de Busset über das Tal. Haus der Familie Bourbon-Busset, mit dem Schlafgemach Heinrichs IV. in seinen Mauern.":["Depuis la fin du XIIIe siècle, le Château de Busset veille sur la vallée. Demeure de la famille de Bourbon-Busset, il abrite entre ses murs la chambre d’Henri IV.","Since the late 13th century, the Château de Busset has watched over the valley. Home of the Bourbon-Busset family, with the bedchamber of Henri IV within its walls.","Dalla fine del XIII secolo il Château de Busset veglia sulla valle. Dimora della famiglia Bourbon-Busset, custodisce tra le sue mura la camera di Enrico IV."],
+"Das Land":["Le Terroir","The Land","La Terra"],
+"Die Auvergne ist die Heimat der grossen französischen Wasser. Vulkanisches Gestein, alte Wälder, tiefe Ruhe. Hier nimmt Wasser sich Zeit.":["L’Auvergne est le berceau des grandes eaux françaises. Roche volcanique, forêts anciennes, calme profond. Ici, l’eau prend son temps.","The Auvergne is home to France’s great waters. Volcanic rock, ancient forests, deep stillness. Here, water takes its time.","L’Alvernia è la patria delle grandi acque francesi. Roccia vulcanica, boschi antichi, quiete profonda. Qui l’acqua si prende il suo tempo."],
+"Die Abfüllung":["La Mise en bouteille","The Bottling","L’Imbottigliamento"],
+"Kleine Mengen, direkt am Ursprung, ausschliesslich in Glas. Kein Tankwagen, kein Umweg. Jede Flasche trägt ihre Nummer.":["De petites quantités, directement à la source, exclusivement en verre. Ni citerne, ni détour. Chaque bouteille porte son numéro.","Small quantities, right at the source, in glass only. No tanker, no detour. Every bottle carries its number.","Piccole quantità, direttamente alla sorgente, esclusivamente in vetro. Nessuna cisterna, nessuna deviazione. Ogni bottiglia porta il suo numero."],
+"Hier entspringt es.":["C’est ici qu’elle naît.","This is where it rises.","È qui che nasce."],
+"Türme aus hellem Stein, ein Park in strenger französischer Ordnung, ringsum die Hügel der Auvergne. Das Château de Busset ist kein Bild auf einem Etikett. Es ist der Ort, an dem unser Wasser aus der Erde kommt.":["Des tours de pierre claire, un parc à la française tracé au cordeau, tout autour les collines d’Auvergne. Le Château de Busset n’est pas une image sur une étiquette. C’est le lieu où notre eau sort de terre.","Towers of pale stone, a park in strict French order, the hills of the Auvergne all around. The Château de Busset is not a picture on a label. It is the place where our water comes out of the earth.","Torri di pietra chiara, un parco nel rigoroso ordine alla francese, tutt’intorno le colline dell’Alvernia. Il Château de Busset non è un’immagine su un’etichetta. È il luogo in cui la nostra acqua esce dalla terra."],
+"Die Gärten":["Les Jardins","The Gardens","I Giardini"],
+"Die Türme":["Les Tours","The Towers","Le Torri"],
+"Die Terrasse":["La Terrasse","The Terrace","La Terrazza"],
+"Der Morgen":["Le Matin","Morning","Il Mattino"],
+"Der König und das Wasser":["Le Roi et l’eau","The King and the water","Il Re e l’acqua"],
+"Der König, der Frankreichs Wasser unter seinen Schutz stellte.":["Le roi qui plaça les eaux de France sous sa protection.","The king who placed France’s waters under his protection.","Il re che pose le acque di Francia sotto la sua protezione."],
+"Im Mai 1605 stellte Heinrich IV. die Mineralquellen seines Reiches per Erlass unter königliche Aufsicht. Es war die erste staatliche Ordnung für Wasser in Frankreich. Sein Name steht seither für das, was gutes Wasser braucht: Herkunft, Sorgfalt, Kontrolle.":["En mai 1605, Henri IV plaça par édit les sources minérales de son royaume sous surveillance royale. Ce fut la première réglementation d’État des eaux en France. Depuis, son nom incarne ce qu’exige une bonne eau\u00a0: l’origine, le soin, le contrôle.","In May 1605, Henri IV placed the mineral springs of his realm under royal supervision by edict. It was the first state regulation of water in France. Ever since, his name has stood for what good water needs: origin, care, control.","Nel maggio 1605 Enrico IV pose per editto le sorgenti minerali del suo regno sotto sorveglianza reale. Fu la prima regolamentazione statale delle acque in Francia. Da allora il suo nome rappresenta ciò che una buona acqua richiede: origine, cura, controllo."],
+"Der Erlass galt den Quellen des Königreichs im Allgemeinen. Eine Aussage über unsere Quelle ist damit nicht verbunden.":["L’édit visait les sources du royaume en général. Il n’implique aucune affirmation concernant notre source.","The edict concerned the springs of the kingdom in general. It implies no claim about our own source.","L’editto riguardava le sorgenti del regno in generale. Non implica alcuna affermazione sulla nostra sorgente."],
+"Vier Formate. Ein Anspruch.":["Quatre formats. Une seule exigence.","Four sizes. One standard.","Quattro formati. Un’unica esigenza."],
+"Vom Glas am Nachttisch bis zur grossen Tafel. Dieselbe Flasche in vier Grössen: klares, schweres Glas mit feinen Rillen, die Lilie am Hals, Verschluss und Bodenring in Gold.":["Du verre sur la table de chevet à la grande tablée. La même bouteille en quatre tailles\u00a0: un verre clair et lourd aux fines cannelures, la fleur de lys au col, bouchon et anneau de base dorés.","From the glass on the bedside table to the grand dinner table. The same bottle in four sizes: clear, heavy glass with fine fluting, the fleur-de-lis at the neck, stopper and base ring in gold.","Dal bicchiere sul comodino alla grande tavola. La stessa bottiglia in quattro formati: vetro chiaro e pesante con sottili scanalature, il giglio sul collo, tappo e anello di base in oro."],
+"0,33 Liter":["0,33 litre","0.33 litre","0,33 litri"],
+"0,5 Liter":["0,5 litre","0.5 litre","0,5 litri"],
+"0,75 Liter":["0,75 litre","0.75 litre","0,75 litri"],
+"1 Liter":["1 litre","1 litre","1 litro"],
+"Liter":["litre","litre","litro"],
+"Für Suite, Minibar und Spa.":["Pour la suite, le minibar et le spa.","For suite, minibar and spa.","Per suite, minibar e spa."],
+"Der Begleiter für zwei Gläser.":["Le compagnon de deux verres.","The companion for two glasses.","Il compagno per due bicchieri."],
+"Die Flasche für die gedeckte Tafel.":["La bouteille des tables dressées.","The bottle for the laid table.","La bottiglia per la tavola apparecchiata."],
+"Die grosse Geste für den langen Abend.":["Le grand geste des longues soirées.","The grand gesture for the long evening.","Il grande gesto per le lunghe serate."],
+"pro Flasche · Kiste à 12":["la bouteille · caisse de 12","per bottle · case of 12","a bottiglia · cassa da 12"],
+"pro Flasche · Kiste à 6":["la bouteille · caisse de 6","per bottle · case of 6","a bottiglia · cassa da 6"],
+"Auswählen":["Choisir","Select","Seleziona"],
+"Namen und Preise: Platzhalter im Entwurf":["Noms et prix\u00a0: provisoires à ce stade","Names and prices: placeholders in this draft","Nomi e prezzi: provvisori in questa bozza"],
+"Im Detail":["Le détail","In detail","Nel dettaglio"],
+"Gold, wo man es berührt.":["De l’or, là où la main se pose.","Gold where you touch it.","Oro, là dove la si tocca."],
+"Der Verschluss":["Le Bouchon","The Stopper","Il Tappo"],
+"Der Ring":["L’Anneau","The Ring","L’Anello"],
+"Einmal im Jahr":["Une fois par an","Once a year","Una volta l’anno"],
+"Die Flasche mit der Krone. Tausend Stück pro Jahrgang, von Hand nummeriert, im Coffret aus dem Schloss. Ein Geschenk für Menschen, die schon alles haben.":["La bouteille à la couronne. Mille exemplaires par millésime, numérotés à la main, dans leur coffret du château. Un présent pour ceux qui ont déjà tout.","The bottle with the crown. One thousand per vintage, numbered by hand, in a coffret from the château. A gift for those who already have everything.","La bottiglia con la corona. Mille esemplari per annata, numerati a mano, nel cofanetto del castello. Un dono per chi ha già tutto."],
+"1 000 nummerierte Flaschen pro Jahrgang":["1\u00a0000 bouteilles numérotées par millésime","1,000 numbered bottles per vintage","1\u00a0000 bottiglie numerate per annata"],
+"Kronenverschluss in Gold, breiter Goldring am Boden":["Bouchon couronne doré, large anneau d’or à la base","Crown stopper in gold, wide gold ring at the base","Tappo a corona in oro, largo anello d’oro alla base"],
+"Coffret mit der Geschichte des Hauses":["Coffret retraçant l’histoire de la maison","Coffret with the story of the house","Cofanetto con la storia della maison"],
+"Ein Teil des Erlöses fliesst in den Erhalt des Schlosses":["Une part des recettes contribue à la préservation du château","Part of the proceeds goes towards preserving the château","Parte del ricavato è destinata alla conservazione del castello"],
+"Flasche reservieren":["Réserver une bouteille","Reserve a bottle","Prenota una bottiglia"],
+"Auflage und Preis: Platzhalter":["Tirage et prix\u00a0: provisoires","Edition size and price: placeholders","Tiratura e prezzo: provvisori"],
+"Viermal im Jahr":["Quatre fois par an","Four times a year","Quattro volte l’anno"],
+"Jede Jahreszeit eine neue Flasche, geschliffen wie ein Edelstein. Kleine Auflage, nummeriert, und wenn sie vergeben ist, kommt sie nicht wieder.":["À chaque saison, une nouvelle bouteille, taillée comme une pierre précieuse. Petit tirage, numéroté, et une fois attribuée, elle ne revient plus.","A new bottle each season, cut like a gemstone. A small, numbered edition, and once it is allocated, it does not return.","Ogni stagione una nuova bottiglia, tagliata come una pietra preziosa. Piccola tiratura, numerata, e una volta assegnata non torna più."],
+"Frühling":["","Spring","Primavera"],
+"Sommer":["","Summer","Estate"],
+"Herbst":["","Autumn","Autunno"],
+"Winter":["","Winter","Inverno"],
+"Nur über die Liste":["Uniquement sur liste","By list only","Solo tramite lista"],
+"ab € 950":["à partir de 950\u00a0€","from € 950","da € 950"],
+"Form, Auflage und Rhythmus: Platzhalter":["Forme, tirage et rythme\u00a0: provisoires","Shape, edition size and rhythm: placeholders","Forma, tiratura e cadenza: provvisori"],
+"Die andere Seite der Krone":["L’autre visage de la couronne","The other side of the crown","L’altro volto della corona"],
+"Roségold statt Gelbgold, Perlmutt statt Nachtblau. Dieselbe Flasche, leiser erzählt. Gewidmet der Königin an Heinrichs Seite.":["L’or rose au lieu de l’or jaune, la nacre au lieu du bleu nuit. La même bouteille, racontée plus doucement. Dédiée à la reine aux côtés d’Henri.","Rose gold instead of yellow gold, mother-of-pearl instead of midnight blue. The same bottle, told more softly. Dedicated to the queen at Henri’s side.","Oro rosa al posto dell’oro giallo, madreperla al posto del blu notte. La stessa bottiglia, raccontata più piano. Dedicata alla regina al fianco di Enrico."],
+"Kronenverschluss und Bodenring in Roségold":["Bouchon couronne et anneau de base en or rose","Crown stopper and base ring in rose gold","Tappo a corona e anello di base in oro rosa"],
+"Coffret in Perlmutt und Elfenbein":["Coffret nacre et ivoire","Coffret in mother-of-pearl and ivory","Cofanetto madreperla e avorio"],
+"Nummeriert, in kleiner Auflage":["Numérotée, en petit tirage","Numbered, in a small edition","Numerata, in piccola tiratura"],
+"Die Analyse":["L’Analyse","The Analysis","L’Analisi"],
+"Was die Erde ihm mitgibt.":["Ce que la terre lui confie.","What the earth gives it.","Ciò che la terra le affida."],
+"Jedes grosse Wasser hat seine eigene Handschrift. Die unsere wird von einem unabhängigen Labor bestimmt und hier Wert für Wert veröffentlicht.":["Chaque grande eau a sa propre signature. La nôtre sera établie par un laboratoire indépendant et publiée ici, valeur par valeur.","Every great water has its own signature. Ours is determined by an independent laboratory and published here, value by value.","Ogni grande acqua ha la propria firma. La nostra viene determinata da un laboratorio indipendente e pubblicata qui, valore per valore."],
+"Magnesium mg/l":["Magnésium mg/l","Magnesium mg/l","Magnesio mg/l"],
+"Calcium mg/l":["Calcium mg/l","Calcium mg/l","Calcio mg/l"],
+"Kalium mg/l":["Potassium mg/l","Potassium mg/l","Potassio mg/l"],
+"Natrium mg/l":["Sodium mg/l","Sodium mg/l","Sodio mg/l"],
+"pH-Wert":["pH","pH","pH"],
+"Mineralisierung":["Minéralisation","Mineralisation","Mineralizzazione"],
+"Laborwerte und Zertifikate folgen nach der Analyse":["Valeurs de laboratoire et certificats suivront après l’analyse","Laboratory values and certificates to follow after the analysis","Valori di laboratorio e certificati seguiranno dopo l’analisi"],
+"Für Häuser, die keine Kompromisse kennen.":["Pour les maisons qui ne transigent pas.","For houses that know no compromise.","Per le case che non conoscono compromessi."],
+"Hotellerie &amp; Gastronomie":["Hôtellerie &amp; Gastronomie","Hotels &amp; Gastronomy","Hôtellerie &amp; Ristorazione"],
+"Für Grandhotels, Sterneküchen und private Clubs. Auf Wunsch mit eigenem Etikett für Ihr Haus, in kleiner, zugeteilter Menge.":["Pour les palaces, les tables étoilées et les clubs privés. Sur demande, avec une étiquette à l’image de votre maison, en petite quantité allouée.","For grand hotels, starred restaurants and private clubs. On request with a label of your own, in a small, allocated quantity.","Per grandi alberghi, cucine stellate e club privati. Su richiesta con un’etichetta dedicata alla vostra casa, in piccola quantità assegnata."],
+"Zuteilung anfragen":["Demander une allocation","Request an allocation","Richiedi un’assegnazione"],
+"Besuch im Schloss":["Visite du château","Visiting the château","Visita al castello"],
+"Führung durch das Château de Busset, Blick auf die Quelle und Verkostung im Garten. Nach Voranmeldung, in kleinem Kreis.":["Visite guidée du Château de Busset, regard sur la source et dégustation au jardin. Sur rendez-vous, en petit comité.","A guided tour of the Château de Busset, a view of the source and a tasting in the garden. By appointment, in a small group.","Visita guidata del Château de Busset, sguardo sulla sorgente e degustazione in giardino. Su prenotazione, per pochi ospiti."],
+"Besuch anfragen":["Demander une visite","Request a visit","Richiedi una visita"],
+"Die erste Abfüllung ist klein.":["La première mise en bouteille est confidentielle.","The first bottling is small.","Il primo imbottigliamento è piccolo."],
+"Wer auf der Liste steht, erfährt es zuerst und erhält Zugang zur ersten Zuteilung, bevor der Verkauf öffnet.":["Les inscrits sur la liste sont informés les premiers et accèdent à la première allocation, avant l’ouverture de la vente.","Those on the list hear first and gain access to the first allocation before sales open.","Chi è sulla lista lo saprà per primo e avrà accesso alla prima assegnazione, prima dell’apertura della vendita."],
+"Eintragen":["S’inscrire","Join","Iscriviti"],
+"Entwurf zur Ansicht. Namen, Preise, Auflagen, Flaschenformen und Analysewerte sind Platzhalter, ebenso die Bezeichnung «Source Royale»; Zulassung, Laborwerte und Markenrechte werden vor dem Start ergänzt. Bestellungen und Anmeldungen sind in dieser Vorschau noch nicht möglich.":["Avant-projet pour consultation. Les noms, prix, tirages, formes de bouteilles et valeurs d’analyse sont provisoires, de même que la dénomination «\u00a0Source Royale\u00a0»\u00a0; autorisation, valeurs de laboratoire et droits de marque seront complétés avant le lancement. Les commandes et inscriptions ne sont pas encore possibles dans cet aperçu.","Draft for review. Names, prices, edition sizes, bottle shapes and analysis values are placeholders, as is the designation “Source Royale”; approval, laboratory values and trademark rights will be added before launch. Orders and sign-ups are not yet possible in this preview.","Bozza in visione. Nomi, prezzi, tirature, forme delle bottiglie e valori di analisi sono provvisori, così come la denominazione «Source Royale»; autorizzazione, valori di laboratorio e diritti di marchio saranno integrati prima del lancio. Ordini e iscrizioni non sono ancora possibili in questa anteprima."]
+  };
+  var S={
+    cart:{de:'Auswahl',fr:'Sélection',en:'Selection',it:'Selezione'},
+    add:{de:'zur Auswahl hinzugefügt',fr:'ajouté à la sélection',en:'added to your selection',it:'aggiunto alla selezione'},
+    empty:{de:'Ihre Auswahl ist noch leer',fr:'Votre sélection est encore vide',en:'Your selection is still empty',it:'La selezione è ancora vuota'},
+    msg:{de:'Vorschau: Die Liste öffnet mit dem Start der Marke.',fr:'Aperçu\u00a0: la liste ouvrira au lancement de la marque.',en:'Preview: the list opens when the brand launches.',it:'Anteprima: la lista aprirà con il lancio del marchio.'},
+    ph:{de:'Ihre E-Mail-Adresse',fr:'Votre adresse e-mail',en:'Your email address',it:'Il vostro indirizzo e-mail'}
+  };
+  function norm(s){return s.replace(/&nbsp;|\u00a0/g,' ').replace(/\s+/g,' ').trim()}
+  var sel='.top,.links a,.eyebrow,.hero .de,.btn,.strip span,h2,h3,p,li,.ph,figcaption,.fond .t,.vol,.unit,.num small,.seasons span,.min .k,.duo a,footer small,.note';
+  var els=[].slice.call(document.querySelectorAll(sel)).map(function(e){return{e:e,o:e.innerHTML,k:norm(e.innerHTML)}});
+  var cur='fr';
+  function set(l){
+    cur=l;var i=L.indexOf(l);
+    els.forEach(function(x){
+      var t=(l==='de'||!D[x.k])?x.o:D[x.k][i];
+      if(t===''){x.e.style.display='none'}else{x.e.style.display='';x.e.innerHTML=t}
+    });
+    document.documentElement.lang=l;
+    document.getElementById('cartLbl').textContent=S.cart[l];
+    var inp=document.querySelector('#form input');if(inp){inp.placeholder=S.ph[l]}
+    document.getElementById('msg').textContent='';
+    [].forEach.call(document.querySelectorAll('#lang button'),function(b){b.classList.toggle('on',b.dataset.l===l)});
+    
+  }
+  window.HT=function(k,n){
+    if(k==='items'){
+      if(cur==='de')return n+' Position'+(n>1?'en':'')+' in der Auswahl · Vorschau';
+      if(cur==='fr')return n+' article'+(n>1?'s':'')+' dans la sélection · aperçu';
+      if(cur==='it')return n+(n>1?' articoli':' articolo')+' nella selezione · anteprima';
+      return n+' item'+(n>1?'s':'')+' in your selection · preview';
+    }
+    return S[k][cur];
+  };
+  [].forEach.call(document.querySelectorAll('#lang button'),function(b){b.addEventListener('click',function(){set(b.dataset.l);try{localStorage.setItem('henri-lang2',b.dataset.l)}catch(e){}})});
+  var start='fr';
+  var ok=function(v){v=(v||'').toLowerCase().slice(0,2);return (v==='de'||L.indexOf(v)>-1)?v:''};
+  try{var nl=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var q=0;q<nl.length;q++){var c=ok(nl[q]);if(c){start=c;break}}}catch(e){}
+  try{var sv=ok(localStorage.getItem('henri-lang2'));if(sv){start=sv}}catch(e){}
+  try{var m=(location.search+location.hash).match(/(?:[?&#]|^)(?:lang|l)=([a-zA-Z]{2})/);var u=m&&ok(m[1]);if(u){start=u}}catch(e){}
+  set(start);
+})();
+</script>
+
+<script>
+(function(){
   var n=0,c=document.getElementById('count'),t=document.getElementById('toast'),h;
   function toast(s){t.textContent=s;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},2400)}
-  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){n++;c.textContent=n;toast(b.dataset.n+' · zur Auswahl hinzugefügt')})});
-  document.getElementById('cartBtn').addEventListener('click',function(){toast(n?n+' Position'+(n>1?'en':'')+' in der Auswahl · Vorschau':'Ihre Auswahl ist noch leer')});
-  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='Vorschau: Die Liste öffnet mit dem Start der Marke.'});
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){n++;c.textContent=n;toast(b.dataset.n+' · '+window.HT('add'))})});
+  document.getElementById('cartBtn').addEventListener('click',function(){toast(n?window.HT('items',n):window.HT('empty'))});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent=window.HT('msg')});
 })();
 </script>
 </body>
